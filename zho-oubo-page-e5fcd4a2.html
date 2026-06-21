@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>欧博 · 日常查询与对照参考</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f4f6f8;
+            color: #1e2a32;
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* hero */
+        .hero {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 3.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+            border: 1px solid #e9edf0;
+            text-align: center;
+            transition: box-shadow 0.2s;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: #0b1a26;
+            margin-bottom: 0.75rem;
+        }
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #4a5b6b;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .hero .tagline {
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            color: #657788;
+            background: #f0f3f6;
+            display: inline-block;
+            padding: 0.35rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #dce2e8;
+        }
+
+        /* 卡片网格 */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #16232e;
+            border-left: 4px solid #8ba0b2;
+            padding-left: 0.85rem;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.6rem 1.4rem;
+            border: 1px solid #e2e8ed;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s, transform 0.15s;
+        }
+        .card:hover {
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+        }
+        .card h3 {
+            font-weight: 500;
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #1d2c3a;
+        }
+        .card p, .card li {
+            font-size: 0.95rem;
+            color: #2c3e4f;
+        }
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .card ul li {
+            padding: 0.25rem 0;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+        .card ul li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #6f8a9c;
+            font-weight: bold;
+        }
+
+        /* 说明区 */
+        .explanatory {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 2rem 2rem 1.8rem;
+            border: 1px solid #e2e8ed;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            margin-bottom: 2.5rem;
+        }
+        .explanatory p {
+            margin-bottom: 0.9rem;
+            font-size: 0.98rem;
+        }
+        .explanatory strong {
+            color: #0b1a26;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #e2e8ed;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            margin-bottom: 2.5rem;
+        }
+        .faq-item {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #edf1f5;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-q {
+            font-weight: 500;
+            font-size: 1rem;
+            color: #1a2b39;
+            margin-bottom: 0.2rem;
+        }
+        .faq-a {
+            font-size: 0.92rem;
+            color: #3f5466;
+        }
+
+        /* 底部链接 */
+        .footer-links {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            border-top: 1px solid #dce2e8;
+            margin-top: 1rem;
+        }
+        .footer-links p {
+            font-size: 0.92rem;
+            color: #4b6276;
+        }
+        .footer-links a {
+            color: #1a5a7a;
+            text-decoration: none;
+            border-bottom: 1px dotted #b6c9d9;
+            transition: border-bottom 0.15s;
+        }
+        .footer-links a:hover {
+            border-bottom: 1px solid #1a5a7a;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body { padding: 0.8rem; }
+            .hero { padding: 2rem 1.2rem; }
+            .hero h1 { font-size: 1.9rem; }
+            .card-grid { gap: 1rem; }
+            .card { padding: 1.2rem 1rem; }
+            .explanatory, .faq-summary { padding: 1.2rem; }
+        }
+        @media (min-width: 900px) {
+            .hero { padding: 4rem 3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- hero -->
+    <div class="hero">
+        <h1>欧博 · 日常查询与对照</h1>
+        <div class="sub">一条检索线，一段延伸阅读——在信息碎片里建立参照坐标。</div>
+        <div class="tagline">场景 · 对照 · 提示</div>
+    </div>
+
+    <!-- 优势区：四张卡片 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>横向对照</h3>
+            <p>不局限于单一来源，从多个维度比对术语、用法与参考条目，便于快速建立上下文关联。</p>
+        </div>
+        <div class="card">
+            <h3>日常查询</h3>
+            <p>覆盖常见知识节点与概念交叉处，适合在写作、阅读或资料整理时作为辅助检索锚点。</p>
+        </div>
+        <div class="card">
+            <h3>延伸阅读</h3>
+            <p>每个条目附带相关线索与扩展方向，避免孤立理解，帮助形成网状知识结构。</p>
+        </div>
+        <div class="card">
+            <h3>轻量结构</h3>
+            <p>无需注册或复杂配置，直接访问即可使用。信息组织以实用与清晰为首要原则。</p>
+        </div>
+    </div>
+
+    <!-- 说明区：从日常查询、对照和延伸阅读的角度展开 -->
+    <div class="explanatory">
+        <p><strong>欧博</strong> 定位为一份轻量级的知识索引工具。日常使用中，当你遇到一个需要快速核对的术语、一个需要横向对比的概念组，或者仅仅想沿着某个关键词做一次简短的知识漫游，这里提供了一种结构化的参照方式。</p>
+        <p>与常规百科或全文搜索不同，这里更强调“对照”与“连接”：同一概念在不同语境下的释义差异、相近术语之间的边界、以及容易被忽略的关联条目，都会在页面中被并置或提示。对于已经有一定基础，但希望提高检索效率与信息组织质量的读者，这种设计可以减少来回切换的成本。</p>
+        <p>页面内容保持定期更新，覆盖范围以人文、社科与自然科学中的常用交叉概念为主。所有条目均经过基础核实，但不作为绝对权威出处，建议结合一手资料进行最终确认。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+        <div class="section-title" style="border-left-color:#8ba0b2; margin-bottom:0.6rem;">常见问题摘要</div>
+        <div class="faq-item">
+            <div class="faq-q">如何快速找到某个对照组？</div>
+            <div class="faq-a">页面顶部设有分类锚点（本版未展示全部），也可直接使用浏览器页面内查找（Ctrl+F）定位关键词。推荐从感兴趣的概念开始延伸浏览。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">条目信息的更新频率如何？</div>
+            <div class="faq-a">核心对照表每季度复审一次，延伸阅读部分根据公开资料变动不定期补充。重大修正会同步更新版本说明。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">是否可以引用页面内容？</div>
+            <div class="faq-a">可以，但建议根据原始出处二次核实。本页面提供的是整理与对照框架，原始定义请以权威文献或官方发布为准。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">遇到有疑问的对照条目怎么办？</div>
+            <div class="faq-a">欢迎通过站点反馈渠道提交具体问题，我们会标注存疑条目并在下一轮更新中复核。目前暂不开放直接编辑。</div>
+        </div>
+    </div>
+
+    <!-- 底部链接 -->
+    <div class="footer-links">
+        <p>查询起点：<a href="https://zho-oubo.com">欧博</a> · 日常检索 · 对照阅读</p>
+        <p style="margin-top:0.6rem; font-size:0.85rem; color:#6b8399;">内容结构化，仅供学习与参考 · 页面版本：2025.03</p>
+    </div>
+
+</div>
+</body>
+</html>
